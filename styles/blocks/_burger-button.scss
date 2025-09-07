@@ -1,0 +1,30 @@
+@use '../mixins' as mixin;
+@use '../media' as media;
+
+.burger-button {
+    @include mixin.reset-button;
+    @include mixin.square(48px);
+
+    position: relative;
+    border-radius: var(--border-radius-small);
+
+    @include media.hover {
+        background-color: var(--color-green);
+    }
+
+    &::after {
+        @include mixin.abs-center;
+
+        content: '';
+        width: 50%;
+        height: 2px;
+        background-color: var(--color-dark);
+        border-radius: 5px;
+        box-shadow: 0 -8px, 0 8px;
+    }
+
+    &__close-button-wrapper {
+        display: flex;
+        justify-content: end;
+    }
+}

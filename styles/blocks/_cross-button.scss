@@ -1,0 +1,28 @@
+@use '../mixins' as mixin;
+@use '../media' as media;
+
+.cross-button {
+    @include mixin.reset-button;
+    @include mixin.square(48px);
+
+    position: relative;
+    border-radius: var(--border-radius-small);
+    
+    @include media.hover {
+        background-color: var(--color-green);
+    }
+
+    &::before,
+    &::after {
+        content: '';
+        @include mixin.abs-center;
+        width: 24px;
+        height: 2px;
+        rotate: 45deg;
+        background-color: var(--color-dark);
+    }
+
+    &::before {
+        rotate: 315deg;
+    }
+}

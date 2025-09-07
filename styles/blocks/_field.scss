@@ -1,0 +1,73 @@
+@use '../media';
+@use '../mixins';
+
+.field {
+    --fieldInputHeight: 60px;
+    --fieldInputTextColor: var(--color-dark);
+    --fieldInputBgColor: var(--color-light);
+    --fieldInputBorderColor: var(--color-dark);
+    --fieldInputPlaceholderColor: #898989;
+    --fieldInputHoverBgColor: var(--color-green);
+
+    display: flex;
+    flex-direction: column;
+    row-gap: 5px;
+
+    @include media.mobile {
+        row-gap: 10px;
+    }
+
+    &--big-height {
+        --fieldInputHeight: var(--button-height);
+    }
+
+    &--dark-bg {
+        --fieldInputTextColor: var(--color-green);
+        --fieldInputBgColor: #292A32;
+        --fieldInputBorderColor: var(--color-light);
+        --fieldInputPlaceholderColor: var(--color-light);
+        --fieldInputHoverBgColor: var(--color-dark);
+    }
+
+    &__label {
+        @include mixins.fluid-text(16,14);
+    }
+
+    &__input {
+        width: 100%;
+        height: var(--fieldInputHeight);
+        padding-inline: 30px;
+        color: var(--fieldInputTextColor);
+        background-color: var(--fieldInputBgColor);
+        border: var(--border);
+        border-color: var(--fieldInputBorderColor);
+        border-radius: var(--border-radius-medium);
+
+        @include media.hover {
+            background-color: var(--fieldInputHoverBgColor);
+        }
+
+        @include media.mobile {
+            padding-inline: 20px;
+        }
+
+        &:focus {
+            border-color: var(--color-green);
+            outline: none;
+        }
+
+        &::placeholder {
+            color: var(--fieldInputPlaceholderColor);
+        }
+
+        &--textarea {
+            height: 190px;
+            padding-block: 18px;
+            resize: none;
+
+            @include media.mobile {
+                height: 132px;
+            }
+        }
+    }
+}

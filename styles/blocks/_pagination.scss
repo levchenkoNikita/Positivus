@@ -1,0 +1,23 @@
+@use '../media';
+@use '../mixins';
+
+.pagination {
+    &__list {
+        display: flex;
+    }
+
+    &__button {
+        @include mixins.reset-button;
+        @include mixins.flex-center;
+        @include mixins.square(24px);
+        color: var(--color-light);
+
+        &.is-current {
+            color: var(--color-green);
+        }
+
+        @include media.hover {
+            color: var(--color-green);
+        }
+    }
+}

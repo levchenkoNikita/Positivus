@@ -1,0 +1,69 @@
+@use '../media';
+@use '../mixins';
+
+.contact-us {
+    position: relative;
+    overflow-x: hidden;
+
+    @include media.mobile-above {
+        padding: 60px 100px 80px;
+        background-color: var(--color-light_gray);
+        border-radius: var(--border-radius-big);
+    }
+
+    &::after {
+        --contactUsImageOffsetY: 62px;
+
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 100.1%;
+        translate: -50% -50%;
+        height: calc(100% - var(--contactUsImageOffsetY) * 2);
+        aspect-ratio: 1;
+        background: url('../images/contact-us-bg.svg') center/contain no-repeat;
+
+        @include media.tablet {
+            display: none;
+        }
+    }
+
+    &__request-types,
+    &__body {
+        background-color: var(--color-light_gray);
+    }
+
+    &__request-types {
+        @include media.mobile {
+            padding: 40px 52px 36px;
+            border-radius: var(--border-radius-big) var(--border-radius-big) 0 0;
+        }
+    }
+
+    &__form {
+
+        display: flex;
+        flex-direction: column;
+
+        @include media.tablet-above {
+            max-width: 556px;
+        }
+
+        @include media.mobile-above {
+            row-gap: 40px;
+        }
+    }
+
+    &__body {
+        display: flex;
+        flex-direction: column;
+        row-gap: 25px;
+
+        @include media.mobile {
+            padding: 10px 30px 50px;
+            row-gap: 20px;
+            border-radius: 0 0 var(--border-radius-big) var(--border-radius-big);
+            margin-bottom: 30px;
+        }
+    }
+}

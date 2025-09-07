@@ -1,0 +1,102 @@
+@use '../mixins' as mixin;
+@use '../media';
+
+.service-card {
+    display: flex;
+    justify-content: space-between;
+    column-gap: 30px;
+    padding: 50px;
+    min-height: 310px;
+    border: var(--border);
+    box-shadow: var(--box-shadow);
+    border-radius: var(--border-radius-big);
+    background-color: var(--color-light_gray);
+
+    @include media.mobile {
+        display: grid;
+        grid-template-columns: auto auto;
+        row-gap: 27px;
+    }
+
+    &--accent-bg {
+        background-color: var(--color-green);
+    }
+
+    &--dark-bg {
+        background-color: var(--color-dark);
+    }
+
+    &__body {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        row-gap: 30px;
+
+        @include media.mobile {
+            display: contents;
+        }
+    }
+
+    &__image {
+        align-self: center;
+
+        @include media.desktop {
+            max-width: 50%;
+            height: auto;
+        }
+
+        @include media.mobile {
+            max-width: 165px;
+        }
+    }
+
+    &__title {
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+
+        @include media.mobile {
+            grid-column: -1/1;
+        }
+    }
+
+    &__link {
+        --serviceCardLinkIconColor: var(--color-green);
+
+        display: inline-flex;
+        align-items: center;
+        column-gap: 15px;
+        font-size: 20px;
+
+        @include media.mobile {
+            align-self: end;
+        }
+
+        @include media.hover {
+            opacity: 0.7;
+        }
+
+        &--light {
+            --serviceCardLinkIconColor: var(--color-dark);
+            color: var(--color-light);
+        }
+
+        &-icon-wrapper {
+            @include mixin.flex-center;
+            @include mixin.square(41px);
+
+            border-radius: 50%;
+            background-color: currentColor;
+
+            svg {
+                color: var(--serviceCardLinkIconColor);
+            }
+        }
+
+        &-label {
+            @include media.mobile {
+                @include mixin.visually-hidden;
+            }
+        }
+    }
+}
